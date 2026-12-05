@@ -2,7 +2,7 @@
 
 Tablero interactivo con los datos definitivos del **Censo Nacional de Población, Hogares y Viviendas 2022** (INDEC).
 
-**Sitio publicado:** https://analisiscenso.vercel.app
+**Sitio publicado:** https://analisiscenso-seven.vercel.app
 
 ## Qué incluye
 
