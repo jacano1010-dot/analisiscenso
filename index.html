@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atlas Censo 2022 · El país en números</title>
-  <meta name="description" content="Tablero interactivo con los datos definitivos del Censo Nacional 2022 (INDEC): población, hogares, servicios, educación y las 24 jurisdicciones argentinas." />
-  <meta name="theme-color" content="#080c17" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>El Rojo · Censo 2022 — El país en números</title>
+  <meta name="description" content="Tablero interactivo con los datos definitivos del Censo Nacional 2022 (INDEC), con una identidad visual inspirada en el rojo de Independiente: población, hogares, servicios, educación y las 24 jurisdicciones argentinas." />
+  <meta name="theme-color" content="#0a0203" />
+  <link rel="icon" href="assets/escudo-rojo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -17,8 +17,8 @@
 
   <header class="topbar">
     <a class="brand" href="#inicio">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-text">Atlas <b>Censo 2022</b></span>
+      <img class="brand-mark" src="assets/escudo-rojo.svg" alt="" aria-hidden="true" />
+      <span class="brand-text">El <b>Rojo</b> · Censo 2022</span>
     </a>
     <nav class="nav" aria-label="Secciones del tablero">
       <a href="#totales">Números</a>
@@ -39,15 +39,21 @@
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero" id="inicio">
+      <div class="hero-photo" aria-hidden="true"></div>
       <div class="hero-sun" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
+      <img class="hero-crest" src="assets/escudo-rojo.svg" alt="" aria-hidden="true" />
       <div class="wrap hero-inner">
-        <p class="eyebrow">Censo Nacional de Población, Hogares y Viviendas · INDEC</p>
+        <div class="hero-badge">
+          <img src="assets/escudo-rojo.svg" alt="" aria-hidden="true" />
+          <span>El Rojo de Independiente</span>
+        </div>
+        <p class="eyebrow">Censo Nacional 2022 · INDEC · Una mirada en rojo</p>
         <h1>El país<br />en <em>números</em></h1>
         <p class="lead">
-          Doce tableros para recorrer los resultados definitivos del Censo 2022:
-          cuántos somos, dónde vivimos, cómo cocinamos, qué servicios tenemos y
-          cómo cambió la Argentina en 153 años de censos.
+          Doce tableros para recorrer los resultados definitivos del Censo 2022,
+          con la identidad y la pasión del <b>Rojo</b>: cuántos somos, dónde vivimos,
+          cómo cocinamos, qué servicios tenemos y cómo cambió la Argentina en 153 años de censos.
         </p>
 
         <div class="hero-stats">
@@ -418,13 +424,15 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
-        <p class="footer-brand">Atlas <b>Censo 2022</b></p>
+        <p class="footer-brand">El <b>Rojo</b> · Censo 2022</p>
         <p class="footer-note">Fuente: INDEC, Censo Nacional de Población, Hogares y Viviendas 2022. Resultados definitivos. Los datos se reproducen de la planilla <a href="data/datos_censo_2022.xlsx" download>datos_censo_2022.xlsx</a>.</p>
+        <p class="footer-disclaimer">Diseño no oficial, inspirado en los colores del Club Atlético Independiente. No utiliza escudos ni logos oficiales.</p>
       </div>
       <div class="footer-meta">
         <p>Trabajo Práctico N.º 2</p>
         <p>IA Generativa · 2026</p>
         <p class="footer-author">Cano Campos Juan Andres</p>
+        <p>Rojo · Blanco · Oro</p>
       </div>
     </div>
   </footer>

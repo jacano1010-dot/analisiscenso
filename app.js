@@ -33,20 +33,20 @@
     s.toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   const COLORS = {
-    sky: "#45c6ff",
-    sun: "#ffc857",
-    coral: "#ff6b8b",
-    mint: "#3ddc97",
-    violet: "#b18cff",
-    lime: "#c6f36b",
-    rose: "#ff8fd0",
-    orange: "#ff9f6b",
-    grey: "#8b9bb4",
+    sky: "#ff2b3d",      // rojo principal
+    sun: "#ffc857",      // oro
+    coral: "#ff6b5a",    // coral
+    mint: "#f5f5f5",     // blanco
+    violet: "#b30d1c",   // rojo profundo
+    lime: "#ff9aa5",     // rosa
+    rose: "#ff9aa5",     // rosa
+    orange: "#ff8a5c",   // naranja rojizo
+    grey: "#bda6a6",     // gris cálido
   };
 
-  const TICK = "#93a6c4";
-  const GRID = "rgba(146, 178, 230, 0.10)";
-  const TEXT = "#eaf1ff";
+  const TICK = "#d7a0a5";
+  const GRID = "rgba(255, 80, 90, 0.12)";
+  const TEXT = "#fff4f4";
 
   /* ---------------- tema global de Chart.js ---------------- */
   Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
@@ -63,7 +63,7 @@
       plugins: {
         legend: {
           labels: {
-            color: "#c7d5ec",
+            color: "#f2dada",
             usePointStyle: true,
             pointStyle: "circle",
             boxWidth: 9,
@@ -73,11 +73,11 @@
           },
         },
         tooltip: {
-          backgroundColor: "rgba(9, 15, 28, 0.96)",
-          borderColor: "rgba(146, 178, 230, 0.25)",
+          backgroundColor: "rgba(20, 3, 6, 0.97)",
+          borderColor: "rgba(255, 90, 100, 0.30)",
           borderWidth: 1,
           titleColor: TEXT,
-          bodyColor: "#c7d5ec",
+          bodyColor: "#f2dada",
           titleFont: { family: "'Space Grotesk', sans-serif", size: 12.5, weight: "600" },
           bodyFont: { size: 12 },
           padding: 12,
@@ -124,10 +124,10 @@
       ctx.save();
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillStyle = "#eaf1ff";
+      ctx.fillStyle = "#fff4f4";
       ctx.font = '700 19px "JetBrains Mono", ui-monospace, monospace';
       ctx.fillText(opts.text, x, y - 6);
-      ctx.fillStyle = "#93a6c4";
+      ctx.fillStyle = "#d7a0a5";
       ctx.font = '500 9px "JetBrains Mono", ui-monospace, monospace';
       ctx.fillText(opts.sub, x, y + 14);
       ctx.restore();
@@ -224,7 +224,7 @@
         indexAxis: "y",
         scales: {
           x: axis({ min: 0, max: 100, ticks: { color: TICK, callback: (v) => v + "%" } }),
-          y: axis({ grid: { display: false }, ticks: { color: "#c7d5ec", font: { size: 11.5 } } }),
+          y: axis({ grid: { display: false }, ticks: { color: "#f2dada", font: { size: 11.5 } } }),
         },
         plugins: {
           tooltip: { callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt1(c.parsed.x)} %` } },
@@ -247,7 +247,7 @@
     const rows = provRows().slice().sort((a, b) => b[2] - a[2]);
     const labels = rows.map((r) => sName(r[0]));
     const data = rows.map((r) => r[2]);
-    const colors = rows.map((r) => (r[0] === "Catamarca" ? COLORS.sun : "rgba(69,198,255,0.78)"));
+    const colors = rows.map((r) => (r[0] === "Catamarca" ? COLORS.sun : "rgba(255,43,61,0.78)"));
 
     new Chart(document.getElementById("chartProvincias"), {
       type: "bar",
@@ -271,7 +271,7 @@
         },
         scales: {
           x: axis({ ticks: { color: TICK, callback: (v) => fmtCompact(v) } }),
-          y: axis({ grid: { display: false }, ticks: { color: "#c7d5ec", font: { size: 10.5 }, autoSkip: false } }),
+          y: axis({ grid: { display: false }, ticks: { color: "#f2dada", font: { size: 10.5 }, autoSkip: false } }),
         },
       }),
     });
@@ -296,9 +296,9 @@
             label: "Provincias",
             data: bubbles,
             backgroundColor: bubbles.map((b) =>
-              b.name === "Catamarca" ? "rgba(255,200,87,0.85)" : "rgba(69,198,255,0.42)"
+              b.name === "Catamarca" ? "rgba(255,200,87,0.85)" : "rgba(255,43,61,0.42)"
             ),
-            borderColor: bubbles.map((b) => (b.name === "Catamarca" ? COLORS.sun : "rgba(69,198,255,0.9)")),
+            borderColor: bubbles.map((b) => (b.name === "Catamarca" ? COLORS.sun : "rgba(255,43,61,0.9)")),
             borderWidth: 1,
           },
         ],
@@ -434,10 +434,10 @@
         indexAxis: "y",
         scales: {
           x: axis({ stacked: true, min: 0, max: 100, ticks: { color: TICK, callback: (v) => v + "%" } }),
-          y: axis({ stacked: true, grid: { display: false }, ticks: { color: "#c7d5ec", font: { size: 10.5 }, autoSkip: false } }),
+          y: axis({ stacked: true, grid: { display: false }, ticks: { color: "#f2dada", font: { size: 10.5 }, autoSkip: false } }),
         },
         plugins: {
-          legend: { position: "bottom", labels: { color: "#c7d5ec", usePointStyle: true, pointStyle: "circle", boxWidth: 9, boxHeight: 9, padding: 14, font: { size: 10.5 } } },
+          legend: { position: "bottom", labels: { color: "#f2dada", usePointStyle: true, pointStyle: "circle", boxWidth: 9, boxHeight: 9, padding: 14, font: { size: 10.5 } } },
           tooltip: {
             callbacks: {
               label: (c) => ` ${c.dataset.label}: ${fmt1(c.parsed.x)} %`,
@@ -464,10 +464,11 @@
     const state = { col: null, asc: false };
 
     const stops = [
-      [0, [20, 35, 61]],
-      [45, [31, 111, 143]],
-      [70, [56, 189, 248]],
-      [85, [61, 220, 151]],
+      [0, [34, 5, 9]],
+      [40, [109, 7, 16]],
+      [65, [179, 13, 28]],
+      [82, [227, 6, 19]],
+      [92, [255, 107, 90]],
       [100, [255, 200, 87]],
     ];
 
@@ -527,7 +528,7 @@
           const cell = document.createElement("div");
           cell.className = "hm-cell" + (r[0] === "Catamarca" ? " is-cat" : "");
           cell.style.background = bg;
-          cell.style.color = dark ? "#08111f" : "#eaf1ff";
+          cell.style.color = dark ? "#2a0508" : "#fff4f4";
           cell.textContent = fmt1(v);
           cell.title = `${r[0]} · ${s.replace(" (%)", "")}: ${fmt1(v)} %`;
           el.appendChild(cell);
@@ -557,9 +558,9 @@
             label: "Argentina",
             data: ar,
             borderColor: COLORS.sky,
-            backgroundColor: "rgba(69,198,255,0.14)",
+            backgroundColor: "rgba(255,43,61,0.14)",
             pointBackgroundColor: COLORS.sky,
-            pointBorderColor: "#071019",
+            pointBorderColor: "#140306",
             pointRadius: 4,
             borderWidth: 2,
           },
@@ -569,7 +570,7 @@
             borderColor: COLORS.sun,
             backgroundColor: "rgba(255,200,87,0.16)",
             pointBackgroundColor: COLORS.sun,
-            pointBorderColor: "#071019",
+            pointBorderColor: "#140306",
             pointRadius: 4,
             borderWidth: 2,
           },
@@ -582,7 +583,7 @@
             max: 100,
             angleLines: { color: GRID },
             grid: { color: GRID },
-            pointLabels: { color: "#c7d5ec", font: { size: 10.5 } },
+            pointLabels: { color: "#f2dada", font: { size: 10.5 } },
             ticks: { color: TICK, backdropColor: "transparent", stepSize: 25, font: { size: 9 } },
           },
         },
@@ -614,11 +615,11 @@
             data: rows.map((r) => ({ x: r.dens, y: r.internet, r: radiusFor(r.pop), name: r.name, pop: r.pop })),
             backgroundColor: (ctx) => {
               const raw = ctx.raw;
-              return raw && raw.name === "Catamarca" ? "rgba(255,200,87,0.9)" : "rgba(69,198,255,0.5)";
+              return raw && raw.name === "Catamarca" ? "rgba(255,200,87,0.9)" : "rgba(255,43,61,0.5)";
             },
             borderColor: (ctx) => {
               const raw = ctx.raw;
-              return raw && raw.name === "Catamarca" ? COLORS.sun : "rgba(69,198,255,0.95)";
+              return raw && raw.name === "Catamarca" ? COLORS.sun : "rgba(255,43,61,0.95)";
             },
             borderWidth: 1.5,
           },
@@ -704,17 +705,17 @@
             backgroundColor: (ctx) => {
               const { chart } = ctx;
               const { ctx: c, chartArea } = chart;
-              if (!chartArea) return "rgba(69,198,255,0.18)";
+              if (!chartArea) return "rgba(255,43,61,0.18)";
               const g = c.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-              g.addColorStop(0, "rgba(69,198,255,0.34)");
-              g.addColorStop(1, "rgba(69,198,255,0)");
+              g.addColorStop(0, "rgba(255,43,61,0.34)");
+              g.addColorStop(1, "rgba(255,43,61,0)");
               return g;
             },
             fill: true,
             tension: 0.35,
             borderWidth: 2.5,
             pointBackgroundColor: COLORS.sun,
-            pointBorderColor: "#071019",
+            pointBorderColor: "#140306",
             pointBorderWidth: 2,
             pointRadius: 4.5,
             pointHoverRadius: 7,
@@ -756,13 +757,13 @@
             label: "Argentina",
             data: rows.map((r) => r[1]),
             borderColor: COLORS.sky,
-            backgroundColor: "rgba(69,198,255,0.10)",
+            backgroundColor: "rgba(255,43,61,0.10)",
             fill: true,
             tension: 0.35,
             borderWidth: 2.5,
             pointRadius: 4,
             pointBackgroundColor: COLORS.sky,
-            pointBorderColor: "#071019",
+            pointBorderColor: "#140306",
             pointBorderWidth: 2,
           },
           {
@@ -775,7 +776,7 @@
             borderWidth: 2.5,
             pointRadius: 4,
             pointBackgroundColor: COLORS.sun,
-            pointBorderColor: "#071019",
+            pointBorderColor: "#140306",
             pointBorderWidth: 2,
           },
         ],
@@ -805,7 +806,7 @@
     const saludIdx = [0, 1, 2];
 
     const sexoLabels = ["Mujeres", "Varones"];
-    const sexoColors = [COLORS.rose, COLORS.sky];
+    const sexoColors = [COLORS.rose, COLORS.mint];
     const sexoIdx = [3, 4];
 
     function makeDonut(id, labels, colors, idx, col) {
@@ -819,7 +820,7 @@
             {
               data,
               backgroundColor: colors,
-              borderColor: "#0a1120",
+              borderColor: "#140306",
               borderWidth: 2,
               hoverOffset: 6,
             },
@@ -829,7 +830,7 @@
           cutout: "68%",
           layout: { padding: 4 },
           plugins: {
-            legend: { position: "bottom", labels: { color: "#c7d5ec", usePointStyle: true, pointStyle: "circle", boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 10 } } },
+            legend: { position: "bottom", labels: { color: "#f2dada", usePointStyle: true, pointStyle: "circle", boxWidth: 8, boxHeight: 8, padding: 10, font: { size: 10 } } },
             centerText: { text: fmtCompact(total), sub: "PERSONAS" },
             tooltip: {
               callbacks: {
@@ -903,7 +904,7 @@
         indexAxis: "y",
         scales: {
           x: axis({ stacked: true, ticks: { color: TICK, callback: (v) => fmtCompact(v) } }),
-          y: axis({ stacked: true, grid: { display: false }, ticks: { color: "#c7d5ec", font: { size: 10.5 } } }),
+          y: axis({ stacked: true, grid: { display: false }, ticks: { color: "#f2dada", font: { size: 10.5 } } }),
         },
         plugins: {
           tooltip: {
@@ -945,7 +946,7 @@
           {
             label: "Varones",
             data: varones,
-            backgroundColor: COLORS.sky,
+            backgroundColor: COLORS.mint,
             borderRadius: 2,
             barPercentage: 0.92,
           },
@@ -959,7 +960,7 @@
             max: max * 1.02,
             ticks: { color: TICK, callback: (v) => fmtCompact(Math.abs(v)) },
           }),
-          y: axis({ grid: { display: false }, ticks: { color: "#c7d5ec", font: { size: 10.5 }, autoSkip: false } }),
+          y: axis({ grid: { display: false }, ticks: { color: "#f2dada", font: { size: 10.5 }, autoSkip: false } }),
         },
         plugins: {
           tooltip: {
@@ -985,8 +986,8 @@
           {
             label: "Población 2022",
             data: rows.map((r) => r[2]),
-            backgroundColor: rows.map((r) => (r[0] === "Capital" ? COLORS.sun : "rgba(177,140,255,0.72)")),
-            borderColor: rows.map((r) => (r[0] === "Capital" ? COLORS.sun : "rgba(177,140,255,0.95)")),
+            backgroundColor: rows.map((r) => (r[0] === "Capital" ? COLORS.sun : "rgba(255,43,61,0.62)")),
+            borderColor: rows.map((r) => (r[0] === "Capital" ? COLORS.sun : "rgba(255,43,61,0.95)")),
             borderWidth: 1,
             borderRadius: 4,
             barPercentage: 0.82,
@@ -1008,7 +1009,7 @@
         },
         scales: {
           x: axis({ ticks: { color: TICK, callback: (v) => fmtCompact(v) } }),
-          y: axis({ grid: { display: false }, ticks: { color: "#c7d5ec", font: { size: 10.5 }, autoSkip: false } }),
+          y: axis({ grid: { display: false }, ticks: { color: "#f2dada", font: { size: 10.5 }, autoSkip: false } }),
         },
       }),
     });

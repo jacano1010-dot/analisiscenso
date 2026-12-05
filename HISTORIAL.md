@@ -47,6 +47,16 @@ Registro de especificaciones, tareas y trabajos realizados para el Trabajo Prác
 - Tema visual oscuro tipo atlas editorial, con acentos celeste, ámbar, coral, menta y violeta; textos claros sobre fondo profundo para asegurar contraste.
 - Se verificó el sitio en producción: 15 gráficos, 6 KPIs, 120 celdas de mapa de calor, sin errores de consola ni desborde horizontal.
 
+## Rediseño — identidad "El Rojo" (2026-12-04)
+
+- Se reemplazó la paleta original por una identidad inspirada en el rojo de Independiente: fondo negro-rojo, rojo principal `#e30613`, blanco y oro `#ffc857`.
+- Se creó un fondo de estadio ilustrado en SVG (`assets/estadio-rojo.svg`): tribunas, público, reflectores, humo rojo y campo de juego. Es original y no usa imágenes ni logos oficiales.
+- Se creó una insignia original (`assets/escudo-rojo.svg`) con escudo rojo, estrella dorada y monograma "R", usada en la barra superior, el hero y el favicon.
+- Se actualizaron todos los gráficos a la paleta roja (series principales en rojo, secundarias en oro o blanco) y el mapa de calor a una escala rojo → coral → oro.
+- Se mantuvieron los contrastes: textos claros sobre fondos profundos y texto oscuro sobre las celdas doradas del mapa de calor.
+- Se verificó en navegador: 15 gráficos activos, sin errores de consola, sin desborde horizontal en desktop (1440 px) y mobile (390 px), y con las interacciones funcionando.
+- Se aclaró en el pie de página que es un diseño no oficial, sin escudos ni logos oficiales.
+
 ## Pendientes por resolver
 
 - Enviar manualmente el correo de entrega con:

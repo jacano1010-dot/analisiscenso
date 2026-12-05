@@ -1,8 +1,10 @@
-# analisiscenso
+# analisiscenso — El Rojo · Censo 2022
 
-Tablero interactivo con los datos definitivos del **Censo Nacional de Población, Hogares y Viviendas 2022** (INDEC).
+Tablero interactivo con los datos definitivos del **Censo Nacional de Población, Hogares y Viviendas 2022** (INDEC), con una identidad visual inspirada en el **rojo de Independiente**.
 
 **Sitio publicado:** https://analisiscenso-seven.vercel.app
+
+> Diseño no oficial. No utiliza escudos ni logos oficiales del Club Atlético Independiente: la insignia y el fondo de estadio son ilustraciones originales.
 
 ## Qué incluye
 
@@ -24,11 +26,13 @@ Doce tableros construidos a partir de la planilla `datos_censo_2022.xlsx`:
 ## Estructura
 
 ```
-index.html              Página única
-styles.css              Tema visual (oscuro, alto contraste)
-app.js                  Render de gráficos y tableros (Chart.js)
-data.js                 Datos extraídos de la planilla
-vendor/chart.umd.min.js Chart.js 4.4.1 (local, sin CDN en runtime)
+index.html                  Página única
+styles.css                  Tema visual rojo, blanco y oro (alto contraste)
+app.js                      Render de gráficos y tableros (Chart.js)
+data.js                     Datos extraídos de la planilla
+assets/estadio-rojo.svg     Fondo de estadio ilustrado (original)
+assets/escudo-rojo.svg      Insignia original "El Rojo"
+vendor/chart.umd.min.js     Chart.js 4.4.1 (local, sin CDN en runtime)
 data/datos_censo_2022.xlsx  Planilla original
 ```
 
